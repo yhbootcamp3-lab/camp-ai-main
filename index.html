@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 어시스턴트</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Asta+Sans:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar (Figma 4:196) -->
+    <aside class="sidebar" aria-label="주 메뉴">
+      <a class="logo" href="#" aria-label="홈">
+        <img src="assets/icons/logo.svg" width="12.8479" height="16.8304" alt="">
+      </a>
+      <nav class="nav">
+        <a class="btn btn--icon" href="#guide" aria-label="가이드" title="가이드">
+          <img src="assets/icons/nav-guide.svg" width="14" height="14" alt="">
+        </a>
+        <a class="btn btn--icon" href="#chats" aria-label="채팅 목록" title="채팅 목록">
+          <img src="assets/icons/nav-chat.svg" width="14" height="14" alt="">
+        </a>
+        <a class="btn btn--icon" href="#search" aria-label="검색" title="검색">
+          <img src="assets/icons/nav-search.svg" width="14" height="14" alt="">
+        </a>
+      </nav>
+    </aside>
+
+    <!-- System Controls (Figma 0:320) -->
+    <div class="system-controls">
+      <div class="engine-status" role="status" data-state="connected">
+        <img class="engine-status__dot" src="assets/icons/dot.svg" width="7" height="7" alt="">
+        <span class="engine-status__label">분석 엔진 연결됨</span>
+      </div>
+      <button class="theme-toggle" type="button" aria-label="다크 모드 (디자인 준비 중)" title="다크 모드 디자인 준비 중" aria-disabled="true">
+        <img src="assets/icons/toggle-theme.svg" width="60" height="29" alt="">
+      </button>
+    </div>
+
+    <main class="main">
+      <!-- Content (Figma 0:301) -->
+      <section class="content" aria-labelledby="greeting">
+        <h1 class="heading" id="greeting">
+          <span class="heading__line1">
+            <span class="heading__hello">안녕하세요,</span>
+            <span class="heading__name" id="user-name">이승연님</span>
+          </span>
+          <span class="heading__line2">무엇이 궁금하신가요?</span>
+        </h1>
+        <p class="subtext">자주 쓰는 질문을 선택하거나<br>직접 질문을 입력해 보세요</p>
+
+        <ul class="cards" id="prompt-cards" aria-label="추천 질문"></ul>
+
+        <div class="refresh">
+          <button class="btn btn--sm" type="button" id="refresh-btn">
+            <img src="assets/icons/refresh.svg" width="14" height="14" alt="">
+            <span>추천 질문 새로고침</span>
+          </button>
+        </div>
+
+        <form class="composer" id="composer" novalidate>
+          <div class="input-box">
+            <div class="input-box__top">
+              <label class="sr-only" for="question">질문 입력</label>
+              <textarea id="question" class="input-box__field" rows="1" maxlength="1000" placeholder="무엇이든 물어보세요...."></textarea>
+              <div class="scope">
+                <button class="btn btn--md btn--subtle" type="button" id="scope-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="scope-menu">
+                  <img src="assets/icons/scope-layers.svg" width="14" height="14" alt="">
+                  <span id="scope-label">전체 도메인</span>
+                  <img src="assets/icons/chevron-down.svg" width="14" height="14" alt="">
+                </button>
+                <ul class="scope__menu" id="scope-menu" role="listbox" aria-label="검색 범위" hidden></ul>
+              </div>
+            </div>
+            <ul class="attachments" id="attachments" aria-label="첨부 파일" hidden></ul>
+            <div class="input-box__bottom">
+              <div class="actions">
+                <label class="btn btn--sm">
+                  <input class="sr-only" type="file" id="file-input" multiple>
+                  <img src="assets/icons/circle-plus.svg" width="14" height="14" alt="">
+                  <span>파일 첨부</span>
+                </label>
+                <label class="btn btn--sm">
+                  <input class="sr-only" type="file" id="image-input" accept="image/*" multiple>
+                  <img src="assets/icons/image.svg" width="14" height="14" alt="">
+                  <span>이미지 첨부</span>
+                </label>
+              </div>
+              <div class="send">
+                <span class="send__counter" id="counter" aria-live="polite">0/1000</span>
+                <button class="btn btn--send" type="submit" aria-label="질문 보내기">
+                  <img src="assets/icons/arrow-right.svg" width="14" height="14" alt="">
+                </button>
+              </div>
+            </div>
+          </div>
+        </form>
+        <p class="sr-only" id="announcer" aria-live="polite"></p>
+      </section>
+
+      <p class="disclaimer">AI가 부정확한 정보를 제공할 수 있습니다.</p>
+    </main>
+  </div>
+  <script src="js/app.js"></script>
+</body>
+</html>

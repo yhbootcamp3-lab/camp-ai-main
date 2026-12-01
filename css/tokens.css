@@ -1,0 +1,27 @@
+/* Design tokens from Figma light/AImain (no Figma variables exist; names are ours, see RESEARCH.md 1-2) */
+:root {
+  --color-bg-canvas: #F4F6F9;
+  --color-bg-surface: #FFFFFF;
+  --color-bg-subtle: #F1F4F8;
+  --color-border-default: #DAE3EF;
+  --color-border-divider: #EAEAEA;
+  --color-text-primary: #1C1C1C;
+  --color-text-secondary: #6A6E72;
+  --color-text-tertiary: #A2A4A7;
+  --color-brand-primary: #5B3FE8;
+  --color-neutral-inverse: #1A1A1A;
+  --color-status-positive: #2E7D51;
+  --gradient-name: linear-gradient(90deg, #A13D99, #7042DB);
+  --gradient-heading: linear-gradient(90deg, #121212, #241C52 50%, #5733EB);
+
+  --font-family: "Asta Sans", "Pretendard", "Malgun Gothic", system-ui, sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+
+  --radius-md: 12px;
+  --radius-full: 9999px;
+
+  --sidebar-width: 76px;
+  --content-width: 756px;
+}
